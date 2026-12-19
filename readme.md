@@ -29,9 +29,7 @@ Default Geometry: Major Radius $R = 10.0$, Ribbon Width $W = 3.0$, Vertical Gap 
 
 ## Quickstart
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Run automated verification suite
-PYTHONPATH=. python -m unittest discover -s tests -v
+    # Install dependencies
+    pip install -r requirements.txt
+    # Run automated verification suite
+    PYTHONPATH=. python -m unittest discover -s tests -v
