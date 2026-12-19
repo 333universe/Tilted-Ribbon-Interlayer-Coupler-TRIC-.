@@ -33,7 +33,7 @@ class TRICCascade:
         )
         self.layer_3 = RibbonSurface(
             r_major=r_major, width=width, tilt_deg=alpha_3,
-            z_center=2.0 * z_gap, x_offset=x_offset_top, is_upper=True
+            z_center=z_gap + 0.5 * z_gap, x_offset=x_offset_top, is_upper=True
         )
 
     def route_packet(self, packet: SignalPacket, exit_propagation: float = 8.0) -> SignalPacket:
