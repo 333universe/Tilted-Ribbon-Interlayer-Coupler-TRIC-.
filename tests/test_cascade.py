@@ -14,7 +14,7 @@ class TestTRICCascade(unittest.TestCase):
         """Verify 100% 3-layer capture and double-inversion channel order restoration."""
         cascade = TRICCascade(
             r_major=10.0, width=3.5, z_gap=8.0,
-            alpha_1=11.0, alpha_2=5.5, alpha_3=11.0,
+            alpha_1=11.0, alpha_2=0.0, alpha_3=11.0,
             x_offset_mid=2.0, x_offset_top=0.0
         )
         tokens = ["A", "7", "red", "K", "2"]
