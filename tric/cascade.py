@@ -11,13 +11,13 @@ from .core import RibbonSurface, SignalPacket
 class TRICCascade:
     """
     Three-layer vertical optical/geometric relay:
-      - Stage 1 (Z = 0): Launches beam upward (+Z) at tilt alpha_1
-      - Stage 2 (Z = z_gap): Deflects/relays beam across at asymmetric tilt alpha_2
-      - Stage 3 (Z = 2*z_gap): Collimates beam onto final output plane at tilt alpha_3
+      - Stage 1 (Z = 0): Launches horizontal beam upward (+Z) at tilt alpha_1
+      - Stage 2 (Z = z_gap): Reflects ascending beam across cavity at tilt alpha_2
+      - Stage 3 (Z = 2*z_gap): Catches ascending beam and collimates onto output plane
     """
 
-    def __init__(self, r_major: float = 10.0, width: float = 3.0, z_gap: float = 8.0,
-                 alpha_1: float = 11.0, alpha_2: float = 5.5, alpha_3: float = 11.0,
+    def __init__(self, r_major: float = 10.0, width: float = 3.5, z_gap: float = 8.0,
+                 alpha_1: float = 11.0, alpha_2: float = 0.0, alpha_3: float = 11.0,
                  x_offset_mid: float = 2.0, x_offset_top: float = 0.0):
         self.r_major = r_major
         self.width = width
@@ -27,6 +27,7 @@ class TRICCascade:
             r_major=r_major, width=width, tilt_deg=alpha_1,
             z_center=0.0, x_offset=0.0, is_upper=False
         )
+        # Vertical-wall relay at mid-plane preserves upward Z momentum while reversing X
         self.layer_2 = RibbonSurface(
             r_major=r_major, width=width, tilt_deg=alpha_2,
             z_center=z_gap, x_offset=x_offset_mid, is_upper=True
